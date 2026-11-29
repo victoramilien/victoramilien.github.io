@@ -325,3 +325,61 @@ html { scroll-behavior: smooth; }
 .cas-sport { margin-bottom: 18px; }
 #sport { scroll-margin-top: 18px; }
 .chute-sport strong { font-weight: 600; }
+
+/* Pages légales, version du 29/11 : même habillage que l'accueil et « Mon histoire » */
+.entete-legale .sous-titre { margin-top: 8px; font-size: 16px; font-weight: 500; }
+.entete-legale + .legal { margin-top: 26px; }
+.legal { padding: 26px 22px; }
+.legal > :first-child { margin-top: 0; }
+.telecharger + hr { margin-top: 22px; }
+
+/* Tableaux : cartes blanches à contour bleu nuit, comme les formules de l'accueil */
+.tableau {
+  margin-top: 14px; background: #fff; border: 2px solid var(--nuit); border-radius: 18px;
+  box-shadow: 0 10px 22px -18px rgba(20, 33, 61, .5);
+  overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%;
+}
+.legal table { min-width: 100%; font-size: 15.5px; line-height: 1.5; }
+.legal th, .legal td { padding: 11px 12px; border-bottom: 1px solid rgba(20, 33, 61, .14); }
+.legal th { background: transparent; font-size: 15px; font-weight: 700; line-height: 1.35; border-bottom: 2px solid var(--nuit); }
+.legal tbody tr:last-child td { border-bottom: 0; }
+.legal th + th, .legal td + td { border-left: 1px solid rgba(20, 33, 61, .1); }
+.tableau.prix td:last-child { white-space: nowrap; font-weight: 600; }
+.tableau.trois table { min-width: 560px; }
+
+/* Modèle de formulaire : carte blanche, une information par ligne */
+.legal blockquote {
+  background: #fff; border: 1.5px solid var(--nuit); border-radius: 16px; padding: 14px 16px;
+  box-shadow: 0 10px 22px -18px rgba(20, 33, 61, .5);
+}
+.legal blockquote p { white-space: pre-line; }
+
+/* Formulaire de rétractation */
+.champ input, .champ select, .champ textarea { background: #fff; border-color: rgba(20, 33, 61, .45); }
+.message { background: #fff; border: 2px solid var(--nuit); border-radius: 16px; }
+.message.erreur { background: #fff; }
+
+@media (min-width: 700px) {
+  .page.large .legal { padding: 34px 40px; }
+}
+@media (max-width: 420px) {
+  .legal th, .legal td { padding: 10px 9px; }
+}
+/* Sur téléphone, les tableaux à deux colonnes s'empilent : chaque ligne devient un petit bloc */
+@media (max-width: 480px) {
+  .tableau:not(.trois) table, .tableau:not(.trois) thead, .tableau:not(.trois) tbody,
+  .tableau:not(.trois) tr, .tableau:not(.trois) th, .tableau:not(.trois) td { display: block; }
+  .tableau:not(.trois) table { min-width: 0; }
+  .tableau:not(.trois) tr { padding: 11px 14px; border-bottom: 1px solid rgba(20, 33, 61, .14); }
+  .tableau:not(.trois) tbody tr:last-child { border-bottom: 0; }
+  .tableau:not(.trois) thead tr { border-bottom: 2px solid var(--nuit); padding-top: 12px; padding-bottom: 10px; }
+  .tableau:not(.trois) th, .tableau:not(.trois) td { padding: 0; border: 0; }
+  .tableau:not(.trois) th { font-size: 13px; letter-spacing: .03em; text-transform: uppercase; }
+  .tableau:not(.trois) th + th, .tableau:not(.trois) td + td { margin-top: 3px; border-left: 0; }
+  .tableau:not(.trois) td:first-child { font-weight: 600; }
+  .tableau.prix td:first-child { font-weight: 400; }
+  .tableau:not(.trois) thead tr { display: flex; flex-wrap: wrap; gap: 0 8px; }
+  .tableau:not(.trois) th + th { margin-top: 0; }
+  .tableau:not(.trois) th:first-child::after { content: " ·"; opacity: .5; }
+  .tableau.prix td:last-child { white-space: normal; }
+}
